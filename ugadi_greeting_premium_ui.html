@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Ugadi Ultra</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle at top,#0a0f2c,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* AI Hologram Grid */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(rgba(0,198,255,0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,198,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 10s linear infinite;
+}
+
+@keyframes gridMove{
+    from{transform:translateY(0)}
+    to{transform:translateY(40px)}
+}
+
+.container{
+    width:90%;
+    max-width:420px;
+    aspect-ratio:9/16;
+    padding:30px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    box-shadow:0 0 80px rgba(0,198,255,0.4);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+h1{
+    font-size:26px;
+    background: linear-gradient(90deg,#00c6ff,gold,red);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:15px;
+    color:#e6f7ff;
+    line-height:1.7;
+}
+
+.highlight{color:#00c6ff;font-weight:bold}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:#87CEFA;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100px);opacity:0}
+    to{transform:translateY(-600px);opacity:1}
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:6px;height:6px;
+    background:#fff;
+    border-radius:50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(1);opacity:1}
+    100%{transform:scale(25);opacity:0}
+}
+
+.button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(90deg,#00c6ff,gold);
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ✅ WORKING ONLINE PEACEFUL MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="card">
+
+<h1>✨ HAPPY UGADI TO MY FAV ONE 💙</h1>
+
+<p class="message">
+This Ugadi brings <span class="highlight">prosperity</span> & <span class="highlight">success</span> 🌸<br><br>
+Health 💙 Wealth 💰 & Dream Job 🚀<br><br>
+Blessings from Lord Krishna 🕉️<br><br>
+<span class="highlight">I am always with you 💙</span>
+</p>
+
+<button class="button" onclick="celebrate()">Celebrate 🎆</button>
+
+</div>
+
+<script>
+
+// ✅ FIXED MUSIC PLAY (NO ERRORS)
+function playMusic(){
+    const music = document.getElementById('bgMusic');
+    music.play().catch(()=>{});
+}
+
+// triggers for all devices
+window.addEventListener('click', playMusic, {once:true});
+window.addEventListener('touchstart', playMusic, {once:true});
+
+function celebrate(){
+    const container = document.getElementById('card');
+
+    // Fireworks
+    for(let i=0;i<25;i++){
+        let fw = document.createElement('div');
+        fw.className='firework';
+        fw.style.left = Math.random()*100 + '%';
+        fw.style.top = Math.random()*100 + '%';
+        container.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+
+    // Hearts
+    for(let i=0;i<12;i++){
+        let h = document.createElement('div');
+        h.className='heart';
+        h.innerHTML='💙';
+        h.style.left=Math.random()*100+'%';
+        container.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
